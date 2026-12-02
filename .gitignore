@@ -1,0 +1,7 @@
+build/
+data/
+reports/
+ui/dist/
+ui/node_modules/
+*.pwc
+.DS_Store
