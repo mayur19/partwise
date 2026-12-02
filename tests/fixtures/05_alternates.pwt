@@ -1,0 +1,37 @@
+# Alternate sets: the applicable line with the lowest (rank, id) is used;
+# the others are listed with flag A.
+part 0 assembly
+part 1 component
+part 2 component
+part 3 component
+part 4 component
+line 1 0 1 qty=2 find=10 alt=1/1 to=2022-01-01
+line 2 0 2 qty=3 find=11 alt=1/2
+line 3 0 3 qty=1 find=12 alt=1/2 from=2021-01-01
+line 4 0 4 qty=1 find=20
+
+query root=0 date=2020-01-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 2 2 P
+1 11 2 2 2 3 3 A
+1 20 4 4 4 1 1 P
+end
+
+query root=0 date=2021-06-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 2 2 P
+1 11 2 2 2 3 3 A
+1 12 3 3 3 1 1 A
+1 20 4 4 4 1 1 P
+end
+
+# The preferred line has ended; lines 2 and 3 share rank 2, so id 2 wins.
+query root=0 date=2022-01-01
+expect
+0 -  0 0 0 1 1 R
+1 11 2 2 2 3 3 P
+1 12 3 3 3 1 1 A
+1 20 4 4 4 1 1 P
+end

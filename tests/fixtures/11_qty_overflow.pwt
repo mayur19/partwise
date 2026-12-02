@@ -1,0 +1,18 @@
+# Extended quantities are exact 64-bit integers; overflow is an error.
+part 0 assembly
+part 1 assembly
+part 2 assembly
+part 3 component
+line 1 0 1 qty=4000000000 find=10
+line 2 1 2 qty=4000000000 find=10
+line 3 2 3 qty=4000000000 find=10
+
+query root=0 date=2020-01-01
+expect-error E_QTY_OVERFLOW
+
+query root=1 date=2020-01-01
+expect
+0 -     0 1 1 1 1 R
+1 10    2 2 2 4000000000 4000000000 P
+2 10.10 3 3 3 4000000000 16000000000000000000 P
+end

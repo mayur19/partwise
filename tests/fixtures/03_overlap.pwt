@@ -1,0 +1,40 @@
+# Overlapping versions at one position: the latest start wins, then the
+# highest line id.
+part 0 assembly
+part 1 component
+part 2 component
+part 3 component
+line 1 0 1 qty=1 find=10 from=2020-01-01 to=2020-12-31
+line 2 0 2 qty=1 find=10 from=2020-12-01 to=-
+line 3 0 3 qty=7 find=10 from=2020-12-01 to=2021-01-15
+
+query root=0 date=2020-11-30
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+# Lines 1, 2 and 3 all apply; 2 and 3 start later; 3 has the higher id.
+query root=0 date=2020-12-01
+expect
+0 -  0 0 0 1 1 R
+1 10 3 3 3 7 7 P
+end
+
+query root=0 date=2020-12-31
+expect
+0 -  0 0 0 1 1 R
+1 10 3 3 3 7 7 P
+end
+
+query root=0 date=2021-01-15
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 1 1 P
+end
+
+query root=0 date=2020-06-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end

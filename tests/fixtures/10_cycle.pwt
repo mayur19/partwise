@@ -1,0 +1,14 @@
+# A structure that loops back on itself from 2021.
+part 0 assembly
+part 1 assembly
+line 1 0 1 qty=1 find=10
+line 2 1 0 qty=1 find=10 from=2021-01-01
+
+query root=0 date=2020-06-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2021-06-01
+expect-error E_CYCLE

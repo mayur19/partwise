@@ -1,0 +1,35 @@
+# Several supersessions of one part on the same date: the higher serial
+# start wins, then the higher id.
+part 0 assembly
+part 1 component
+part 2 component
+part 3 component
+part 4 component
+line 1 0 1 qty=1 find=10
+super 1 1 2 from=2020-01-01
+super 2 1 3 from=2020-01-01
+super 3 1 4 from=2020-01-01 serial=10
+
+query root=0 date=2020-02-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 3 1 1 P
+end
+
+query root=0 date=2020-02-01 serial=10
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 4 1 1 P
+end
+
+query root=0 date=2020-02-01 serial=9
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 3 1 1 P
+end
+
+query root=0 date=2019-12-31
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end

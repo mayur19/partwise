@@ -1,0 +1,67 @@
+# Serial effectivity. A narrower serial range beats a wider one, even when
+# the wider line started later. Queries without a serial only see
+# all-serial lines.
+part 0 assembly
+part 1 component
+part 2 component
+part 3 component
+line 1 0 1 qty=1 find=10 from=2020-01-01 to=-
+line 2 0 2 qty=2 find=10 from=2019-01-01 to=- serial=100-199
+line 3 0 3 qty=3 find=10 from=2020-01-01 to=- serial=150-160
+line 4 0 3 qty=4 find=20 from=- to=- serial=1-50
+
+query root=0 date=2020-05-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2020-05-01 serial=99
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2020-05-01 serial=100
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 2 2 P
+end
+
+query root=0 date=2020-05-01 serial=155
+expect
+0 -  0 0 0 1 1 R
+1 10 3 3 3 3 3 P
+end
+
+# Serial bounds are inclusive.
+query root=0 date=2020-05-01 serial=160
+expect
+0 -  0 0 0 1 1 R
+1 10 3 3 3 3 3 P
+end
+
+query root=0 date=2020-05-01 serial=161
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 2 2 P
+end
+
+# Position 20 exists only for serials 1-50.
+query root=0 date=2020-05-01 serial=25
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+1 20 4 3 3 4 4 P
+end
+
+query root=0 date=2019-06-01 serial=150
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 2 2 P
+end
+
+query root=0 date=2019-06-01
+expect
+0 - 0 0 0 1 1 R
+end

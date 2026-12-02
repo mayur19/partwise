@@ -1,0 +1,50 @@
+# Date ranges are [from, to): the start day is in, the end day is out.
+part 0 assembly
+part 1 component
+part 2 component
+part 3 component
+line 1 0 1 qty=1 find=10 from=2020-01-01 to=2021-01-01
+line 2 0 2 qty=2 find=10 from=2021-01-01 to=-
+line 3 0 3 qty=5 find=20 from=2020-06-01 to=2020-07-01
+
+query root=0 date=2019-12-31
+expect
+0 - 0 0 0 1 1 R
+end
+
+query root=0 date=2020-01-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2020-06-15
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+1 20 3 3 3 5 5 P
+end
+
+query root=0 date=2020-07-01
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2020-12-31
+expect
+0 -  0 0 0 1 1 R
+1 10 1 1 1 1 1 P
+end
+
+query root=0 date=2021-01-01
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 2 2 P
+end
+
+query root=0 date=2199-12-31
+expect
+0 -  0 0 0 1 1 R
+1 10 2 2 2 2 2 P
+end

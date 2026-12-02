@@ -1,0 +1,68 @@
+# Supersession chains. The part column shows what is actually used; the
+# root itself is never replaced.
+part 0 assembly
+part 1 assembly
+part 2 component
+part 3 component
+part 4 component
+part 5 component
+line 1 0 2 qty=2 find=10
+line 2 0 1 qty=1 find=20
+line 3 1 2 qty=3 find=10
+super 1 2 3 from=2021-01-01
+super 2 3 4 from=2022-01-01
+super 3 2 5 from=2023-01-01 serial=500
+
+query root=0 date=2020-06-01
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 2 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 2 3 3 P
+end
+
+query root=0 date=2021-06-01
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 3 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 3 3 3 P
+end
+
+query root=0 date=2022-06-01
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 4 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 4 3 3 P
+end
+
+# Supersession 3 needs a serial, so the chain still goes 2 -> 3 -> 4.
+query root=0 date=2023-06-01
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 4 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 4 3 3 P
+end
+
+query root=0 date=2023-06-01 serial=500
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 5 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 5 3 3 P
+end
+
+query root=0 date=2023-06-01 serial=499
+expect
+0 -     0 0 0 1 1 R
+1 10    1 2 4 2 2 P
+1 20    2 1 1 1 1 P
+2 20.10 3 2 4 3 3 P
+end
+
+query root=2 date=2022-06-01
+expect
+0 - 0 2 2 1 1 R
+end
