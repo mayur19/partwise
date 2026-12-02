@@ -1,0 +1,20 @@
+{
+  "machine": "4 cores, 16 GB RAM, local SSD, no GPU",
+  "scale": 1.0,
+  "catalogue": "pw-gen --scale 1 --seed 1 (5,000,000 parts, about 50,000,000 lines)",
+  "rule": "A budget counts as met only when measured on the full-scale catalogue on the reference machine and every answer in the run matches the reference resolver. Runs on smaller catalogues are reported as NOT ELIGIBLE.",
+  "budgets": [
+    {"id": "Q01", "name": "date-only query, median", "metric": "ms", "max": 150, "threads": 1, "queries": 2000, "serial": false},
+    {"id": "Q02", "name": "date-only query, 99th percentile", "metric": "ms", "max": 500, "threads": 1, "queries": 2000, "serial": false},
+    {"id": "Q03", "name": "serial query, 99th percentile", "metric": "ms", "max": 500, "threads": 1, "queries": 2000, "serial": true},
+    {"id": "Q04", "name": "mixed queries on 4 threads, 99th percentile", "metric": "ms", "max": 500, "threads": 4, "queries": 8000},
+    {"id": "Q05", "name": "mixed queries while 200 commits/s land, 99th percentile", "metric": "ms", "max": 500, "threads": 4, "queries": 8000},
+    {"id": "Q06", "name": "mixed query throughput on 4 threads", "metric": "queries/s", "min": 40, "threads": 4, "queries": 8000},
+    {"id": "S01", "name": "open an indexed catalogue to first answer", "metric": "s", "max": 20},
+    {"id": "S02", "name": "resident memory after open", "metric": "MiB", "max": 12288},
+    {"id": "S03", "name": "build all indexes from a raw catalogue file", "metric": "s", "max": 240, "threads": 4},
+    {"id": "U01", "name": "commit latency (5-op commit), 99th percentile", "metric": "ms", "max": 50},
+    {"id": "U02", "name": "take a snapshot", "metric": "us", "max": 100},
+    {"id": "U03", "name": "sustained commits while 4 query threads run", "metric": "commits/s", "min": 200, "threads": 4}
+  ]
+}
